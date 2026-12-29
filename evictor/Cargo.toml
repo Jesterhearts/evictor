@@ -25,17 +25,17 @@ harness = false
 name    = "simple_bench"
 
 [dependencies]
-ahash      = { version = "0.8.12", default-features = false, features = [
+ahash      = { version = "0.8.17", default-features = false, features = [
   "compile-time-rng",
   "std"
 ], optional = true }
-indexmap   = "2.11.0"
-rand       = { version = "0.10.1", optional = true }
-tether-map = "0.2.0"
+indexmap   = "2.15.0"
+rand       = { version = "0.10.5", optional = true }
+tether-map = "0.2.1"
 
 [dev-dependencies]
 criterion = "0.8.2"
-ntest     = "0.9.3"
+ntest     = "0.10.0"
 
 [build-dependencies]
 rustc_version = "0.4.1"

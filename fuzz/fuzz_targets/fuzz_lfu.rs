@@ -29,6 +29,7 @@ fuzz_target!(|data: (u8, Vec<CacheOperation>)| {
             size as usize,
             "Cache capacity altered: {cache:#?}",
         );
+        #[cfg(debug_assertions)]
         cache.debug_validate();
 
         match operation {
@@ -204,8 +205,8 @@ fuzz_target!(|data: (u8, Vec<CacheOperation>)| {
                 {
                     let value = cache.peek_mut(&k);
                     if let Some(v) = &value {
-                        // Read the value without modifying it, use hint to avoid this touch getting
-                        // optimized out
+                        // Read the value without modifying it, use hint to
+                        // avoid this touch getting optimized out
                         std::hint::black_box(v.value());
                     }
                 }
@@ -223,13 +224,14 @@ fuzz_target!(|data: (u8, Vec<CacheOperation>)| {
                 let after = cache.peek(&k).copied();
                 assert_eq!(
                     after,
-                    Some(v).filter(|_| cache.contains_key(&k)),
+                    cache.contains_key(&k).then_some(v),
                     "PeekMut operation did not set value correctly for key: {k} {v} {cache:#?}",
                 );
             }
         }
     }
 
+    #[cfg(debug_assertions)]
     cache.debug_validate();
     assert!(
         cache.len() <= size as usize,

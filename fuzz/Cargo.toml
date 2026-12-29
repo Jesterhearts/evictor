@@ -9,8 +9,8 @@ readme  = "../README.md"
 cargo-fuzz = true
 
 [dependencies]
-libfuzzer-sys = "0.4.10"
-arbitrary     = { version = "1.4.2", features = [ "derive" ] }
+libfuzzer-sys = "0.4.13"
+arbitrary     = { version = "1.5.0", features = [ "derive" ] }
 
 [dependencies.evictor]
 path     = "../evictor"
